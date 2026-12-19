@@ -4,14 +4,6 @@ Brankas file terenkripsi untuk Windows (juga jalan di Linux/macOS). Rust Languag
 (egui/eframe). Tidak ada WebView, React, atau Node.js.
 Semua data disimpan lokal dan tidak memakai internet.
 
-run it:
-1. Pasang Rust: https://rustup.rs (di Windows pilih toolchain `stable-x86_64-pc-windows-msvc`;
-   Visual Studio Build Tools "Desktop development with C++" dibutuhkan).
-
-cargo run --release      # jalankan
-cargo test               # 11 tes: kripto, vault, impor/ekspor
-cargo build --release    # hasil: target/release/neun-vault.exe (satu file)
-```
  Fitur
 - Buat brankas dengan password utama; buka dengan password (jeda otomatis bila salah berulang).
 - Tampilan File Explorer: pohon folder, breadcrumb, daftar/ikon, panel detail, pratinjau gambar, pencarian, sort.
@@ -27,7 +19,6 @@ Default `%LOCALAPPDATA%\NeunVault`. Mode portabel: buat folder `NeunVaultData` d
 Atau set variabel `NEUN_VAULT_DIR`. Cadangkan seluruh folder itu untuk backup brankas.
 
  Keamanan
-- Password -> kunci: **Argon2id** (64 MiB, 3 iterasi, salt acak).
 - Master key acak 32 byte dibungkus kunci dari password; sub-key terpisah (BLAKE3) untuk indeks dan file.
 - Isi file: **XChaCha20-Poly1305** streaming per 64 KiB, terautentikasi; pemotongan, modifikasi,
   dan penukaran blob antar file terdeteksi.

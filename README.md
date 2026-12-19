@@ -1,20 +1,18 @@
-# NEUN Vault
+Vault Rust
 
-Brankas file terenkripsi untuk Windows (juga jalan di Linux/macOS). **Rust murni**, antarmuka native
-(egui/eframe) yang terbuka seperti File Explorer, bukan di browser. Tidak ada WebView, React, atau Node.js.
+Brankas file terenkripsi untuk Windows (juga jalan di Linux/macOS). Rust Language, antarmuka native
+(egui/eframe). Tidak ada WebView, React, atau Node.js.
 Semua data disimpan lokal dan tidak memakai internet.
 
-## Menjalankan
+run it:
 1. Pasang Rust: https://rustup.rs (di Windows pilih toolchain `stable-x86_64-pc-windows-msvc`;
    Visual Studio Build Tools "Desktop development with C++" dibutuhkan).
-2. Buka folder ini di VS Code (ekstensi *rust-analyzer*), lalu:
-```
+
 cargo run --release      # jalankan
 cargo test               # 11 tes: kripto, vault, impor/ekspor
 cargo build --release    # hasil: target/release/neun-vault.exe (satu file)
 ```
-
-## Fitur
+ Fitur
 - Buat brankas dengan password utama; buka dengan password (jeda otomatis bila salah berulang).
 - Tampilan File Explorer: pohon folder, breadcrumb, daftar/ikon, panel detail, pratinjau gambar, pencarian, sort.
 - Tambah file/folder lewat tombol **atau seret dari Explorer Windows** ke jendela (folder diimpor rekursif).
@@ -24,11 +22,11 @@ cargo build --release    # hasil: target/release/neun-vault.exe (satu file)
 - Pintasan: Ctrl+O tambah, Ctrl+Shift+N folder baru, Ctrl+F cari, Ctrl+L kunci, F2 ganti nama,
   Delete hapus, Enter buka, Backspace naik, Alt+←/→ riwayat, Ctrl+A pilih semua.
 
-## Lokasi penyimpanan (lokal)
+ Lokasi penyimpanan (lokal)
 Default `%LOCALAPPDATA%\NeunVault`. Mode portabel: buat folder `NeunVaultData` di samping `.exe`.
 Atau set variabel `NEUN_VAULT_DIR`. Cadangkan seluruh folder itu untuk backup brankas.
 
-## Keamanan
+ Keamanan
 - Password -> kunci: **Argon2id** (64 MiB, 3 iterasi, salt acak).
 - Master key acak 32 byte dibungkus kunci dari password; sub-key terpisah (BLAKE3) untuk indeks dan file.
 - Isi file: **XChaCha20-Poly1305** streaming per 64 KiB, terautentikasi; pemotongan, modifikasi,
@@ -38,7 +36,7 @@ Atau set variabel `NEUN_VAULT_DIR`. Cadangkan seluruh folder itu untuk backup br
 - Batasan: file yang sedang dibuka ada sebagai salinan plaintext sementara di `tmp/`; penghapusan
   dengan menimpa nol tidak menjamin pada SSD. Tidak melindungi dari malware yang sudah aktif di PC Anda.
 
-## Struktur kode
+ Struktur kode
 ```
 src/main.rs         jendela & entri eframe
 src/crypto.rs       Argon2id, XChaCha20-Poly1305, format stream blob
